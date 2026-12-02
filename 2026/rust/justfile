@@ -76,7 +76,7 @@ run day="" part="":
         fi; \
     fi
 
-# Benchmark a single day or all days (`just bench`, `just bench 1`, `just bench day-01`, `just bench day-01 1`, `just bench all`)
+# Benchmark a single day or all days (`just bench`, `just bench 1`, `just bench day-01`, `just bench day-01 1`)
 bench day="" part="":
     @set -eu; \
     day="{{ day }}"; \
@@ -90,10 +90,9 @@ bench day="" part="":
         esac; \
     fi; \
     case "$(printf '%s' "$part" | tr '[:upper:]' '[:lower:]')" in \
-        ""|both) filter="both" ;; \
+        ""|both|all) filter="" ;; \
         1|part1|part_1|part-1) filter="part1" ;; \
         2|part2|part_2|part-2) filter="part2" ;; \
-        all) filter="" ;; \
         *) filter="$part" ;; \
     esac; \
     if [ -n "$day" ]; then \

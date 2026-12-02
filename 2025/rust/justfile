@@ -10,6 +10,6 @@ run day part:
 bench-all:
     cargo bench -q > benchmarks.txt
 bench day part:
-    cargo bench --bench {{day}} {{part}} >> {{day}}.bench.txt
+    cargo bench -p {{day}} --bin {{part}} >> {{day}}.bench.txt
 create day:
     cargo generate --path ./template --name {{day}}

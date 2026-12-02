@@ -1,24 +1,29 @@
+use std::cmp::Ordering;
+
 use crate::error::AocResult;
 
 pub fn process(input: &str) -> AocResult<String> {
     let answer: usize = input
         .lines()
         .map(|line| {
-            let mut max_value = 0;
+            let (max_index, max_value) = line[..line.len() - 1].chars().enumerate().fold(
+                (0, line.chars().nth(0).unwrap()),
+                |acc, item| match item.1.cmp(&acc.1) {
+                    Ordering::Greater => item,
+                    Ordering::Less => acc,
+                    Ordering::Equal => acc,
+                },
+            );
+            let next_max = line[(max_index + 1)..].chars().fold(
+                line.chars().nth(max_index + 1).unwrap(),
+                |acc, char| match char.cmp(&acc) {
+                    Ordering::Greater => char,
+                    Ordering::Less => acc,
+                    Ordering::Equal => acc,
+                },
+            );
 
-            for (starting_index, char) in line.chars().enumerate() {
-                if let Some(remaining_line) = line.get((starting_index + 1)..) {
-                    for char_2 in remaining_line.chars() {
-                        let num = format!("{char}{char_2}").parse::<usize>().unwrap();
-
-                        if num > max_value {
-                            max_value = num;
-                        }
-                    }
-                }
-            }
-
-            max_value
+            format!("{max_value}{next_max}").parse::<usize>().unwrap()
         })
         .sum();
 

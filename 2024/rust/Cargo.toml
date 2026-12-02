@@ -1,0 +1,12 @@
+[workspace]
+members = [
+    "day-*",
+    "day-13",
+    "day-25",
+]
+resolver = "2"
+
+[workspace.dependencies]
+divan = "0.1.4"
+itertools = "0.13.0"
+rayon = "1.10.0"
