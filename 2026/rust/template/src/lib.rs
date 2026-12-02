@@ -20,7 +20,7 @@ pub fn part2(input: &str) -> AocResult<usize> {
 mod tests {
     use super::*;
 
-    const EXAMPLE: &str = include_str!("../data/example.txt");
+    const EXAMPLE: &str = include_str!("../data/sample.txt");
 
     #[test]
     fn test_part1() -> AocResult<()> {
